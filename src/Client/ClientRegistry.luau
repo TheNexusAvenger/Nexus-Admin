@@ -76,7 +76,7 @@ function ClientRegistry.LoadCommand(self: ClientRegistry, CommandData: Types.Nex
             table.remove(CommandsArray, i)
             break
         end
-        self.Cmdr.Registry._commands[CmdrCommandData.Name] = nil
+        self.Cmdr.Registry._commands[string.lower(CmdrCommandData.Name)] = nil
 
         --Remove the existing aliases.
         if ExistingCommand.Aliases then
