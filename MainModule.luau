@@ -2,7 +2,7 @@
 --!strict
 
 local REQUIRED_LIBRARIES = {
-    --Cmdr = "cmdr", --Git submodule used for Cmdr due to outdated release.
+    Cmdr = "cmdr",
     NexusButton = "nexus-button",
     NexusDataStore = "nexus-data-store",
     NexusFeatureFlags = "nexus-feature-flags",

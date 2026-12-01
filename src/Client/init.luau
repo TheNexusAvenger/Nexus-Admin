@@ -112,14 +112,13 @@ function API:LoadIncludedCommands()
         HelpCommand.Aliases = {}
 
         --Load the modules.
-        --RegisterCommandsIn is not used due to not accepting added children.
         for _, Module in ClientCmdrCommands:GetDescendants() do
             if not Module:IsA("ModuleScript") then continue end
-            Cmdr.Registry:RegisterCommand(Module)
+            self.Registry:LoadCommand(require(Module) :: any)
         end
         ClientCmdrCommands.DescendantAdded:Connect(function(Module)
             if not Module:IsA("ModuleScript") then return end
-            Cmdr.Registry:RegisterCommand(Module)
+            self.Registry:LoadCommand(require(Module) :: any)
         end)
     end)
 end

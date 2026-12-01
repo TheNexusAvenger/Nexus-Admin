@@ -172,10 +172,10 @@ function API.LoadIncludedCommands(self: NexusAdminApi): ()
     ClientCmdrCommands.Name = "ClientCmdrCommands"
     ClientCmdrCommands.Parent = self.EventContainer
 
-    local Cmdr = script:WaitForChild("Packages"):WaitForChild("Cmdr")
-    local CmdrUtilityCommands = Cmdr:WaitForChild("Server commands"):WaitForChild("Utility")
-    local CmdrCommandsToLoad = Cmdr:WaitForChild("Server commands"):WaitForChild("Utility"):GetChildren()
-    table.insert(CmdrCommandsToLoad, Cmdr:WaitForChild("Server commands"):WaitForChild("help"))
+    local DefaultCommandsFolder = self.Cmdr._defaultCommandsFolder
+    local CmdrUtilityCommands = DefaultCommandsFolder:WaitForChild("Utility")
+    local CmdrCommandsToLoad = CmdrUtilityCommands:GetChildren()
+    table.insert(CmdrCommandsToLoad, DefaultCommandsFolder:WaitForChild("help"))
     for _, CommandScript in CmdrCommandsToLoad do
         if not CommandScript:IsA("ModuleScript") or string.find(CommandScript.Name, "Server") then continue end
         if self.Registry.Cmdr.Registry:GetCommand(CommandScript.Name) then continue end --Prevent loading over Nexus Admin's reimplementations.

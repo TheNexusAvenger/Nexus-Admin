@@ -25,16 +25,9 @@ return {
         local Api = Util:GetApi()
 
         --Register the command in Nexus Admin for chat executing.
-        local NameComponents = string.split(Name, "|")
-        Api.Registry:LoadCommand({
-            Keyword = NameComponents[1],
-            Group = "Aliases",
-            Description = NameComponents[2],
-            Prefix = Api.Configuration.CommandPrefix,
-        } :: any);
-
-        --Register the Cmdr alias.
-        (CommandContext.Cmdr.Registry :: any):RegisterCommandObject((CommandContext.Cmdr.Util :: any).MakeAliasCommand(Name,Command), true)
+        local AliasCommand = (CommandContext.Cmdr.Util :: any).MakeAliasCommand(Name, Command)
+        AliasCommand.Prefix = Api.Configuration.CommandPrefix
+        Api.Registry:LoadCommand(AliasCommand)
         return `Created alias {Name}`
     end
 }

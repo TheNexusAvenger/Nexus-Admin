@@ -75,6 +75,7 @@ function Registry.GetReplicatableCmdrData(self: Registry, CommandData: Types.Nex
         Description = CommandData.Description or CommandData.ExtraInfo or "No description",
         Aliases = CommandData.Aliases or {},
         AutoExec = CommandData.AutoExec,
+        ClientRun = CommandData.ClientRun,
     }
 
     if CommandData.Keyword then
@@ -223,8 +224,8 @@ function Registry.RegisterIncludedCommand(self: Registry, ModuleScript: ModuleSc
     CommandData.Arguments = CommandData.Arguments or {}
 
     --Replace the run command with an existing one.
-    if RunService:IsClient() then
-        local ExistingCommand = self.Cmdr.Registry.Commands[CommandData.Name]
+    if RunService:IsClient() and CommandData.Name then
+        local ExistingCommand = self.Cmdr.Registry:GetCommand(CommandData.Name)
         if ExistingCommand then
             CommandData.Run = ExistingCommand.ClientRun
         end

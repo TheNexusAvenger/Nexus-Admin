@@ -89,7 +89,6 @@ export type CmdrCommandDefinition = {
 }
 
 export type CmdrRegistry = {
-    Commands: {[string]: CmdrCommandDefinition},
     RegisterTypesIn: (self: CmdrRegistry, Container: Instance) -> (),
     RegisterType: (self: CmdrRegistry, Name: string, TypeDefinition: CmdrTypeDefinition) -> (),
     RegisterTypePrefix: (self: CmdrRegistry, Name: string, Union: string) -> (),
@@ -106,6 +105,7 @@ export type CmdrRegistry = {
     GetCommandNames: (self: CmdrRegistry) -> ({string}),
     RegisterHook: (self: CmdrRegistry, HookName: "BeforeRun" | "AfterRun", Callback: (Context: CmdrCommandContext) -> (string?), Priority: number?) -> (),
     GetStore: (self: CmdrRegistry, Name: string) -> ({[any]: any}),
+    _commands: {[string]: CmdrCommandDefinition},
 }
 
 export type CmdrDispatcher = {

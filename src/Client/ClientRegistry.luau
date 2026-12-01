@@ -50,10 +50,10 @@ function ClientRegistry.LoadCommand(self: ClientRegistry, CommandData: Types.Nex
     
     --Register the command.
     local CmdrCommandData = self:GetReplicatableCmdrData(CommandData)
-    local ExistingCommand = self.Cmdr.Registry.Commands[CmdrCommandData.Name]
+    local ExistingCommand = self.Cmdr.Registry:GetCommand(CmdrCommandData.Name)
     if (CommandData :: any).OnInvoke or CommandData.Run then
         CmdrCommandData.ClientRun = self:CreateRunMethod(CommandData)
-    elseif ExistingCommand then
+    elseif ExistingCommand and ExistingCommand.ClientRun then
         CmdrCommandData.ClientRun = ExistingCommand.ClientRun
     end
 
@@ -64,9 +64,15 @@ function ClientRegistry.LoadCommand(self: ClientRegistry, CommandData: Types.Nex
                 table.insert(CmdrCommandData.Args, i, Argument)
             end
         end
+
+        --Save to the existing command.
+        for Key, Value in CmdrCommandData :: {[any]: any} do
+            ExistingCommand[Key] = Value
+        end
+    else
+        --Register the command for the first time.
+        self.Cmdr.Registry:RegisterCommandObject(CmdrCommandData)
     end
-    
-    self.Cmdr.Registry:RegisterCommandObject(CmdrCommandData)
 end
 
 --[[
