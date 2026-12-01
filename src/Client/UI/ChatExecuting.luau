@@ -31,8 +31,8 @@ return function(API: Types.NexusAdminApiClient, Player: Player): ()
                 local IsAuthorized = false
                 for _, Commands in (API.Registry :: any).CommandsByGroup do
                     for _, CommandData in Commands do
-                        if CommandData.Keyword ~= Command and (not CommandData.Aliases or not table.find(CommandData.Aliases, Command)) then continue end
-                        if CommandData.AdminLevel and API.Authorization:IsPlayerAuthorized(Player, CommandData.AdminLevel) then
+                        if CommandData.Keyword ~= Command and typeof(CommandData.Keyword) == "table" and not not table.find(CommandData.Keyword, Command) and (not CommandData.Aliases or not table.find(CommandData.Aliases, Command)) then continue end
+                        if not CommandData.AdminLevel or API.Authorization:IsPlayerAuthorized(Player, CommandData.AdminLevel) then
                             IsAuthorized = true
                         end
                         break
