@@ -5,10 +5,7 @@
         "NexusAdmin": {
             "$path": "./src",
             "Packages": {
-                "$path": "./Packages/",
-                "Cmdr": {
-                    "$path": "./module/Cmdr"
-                }
+                "$path": "./Packages/"
             }
         }
     }
