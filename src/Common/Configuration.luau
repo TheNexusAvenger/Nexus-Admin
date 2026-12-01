@@ -44,7 +44,7 @@ Creates the configuration.
 function Configuration.new(ConfigurationTable: {[string]: any}): Configuration
     ConfigurationTable = ConfigurationTable or {}
     local self = setmetatable({
-        Version = "Version 2.13.0",
+        Version = "Version 2.13.1",
         VersionNumberId = 2.13,
         CmdrVersion = "Version 1.13.1",
         RawConfiguration = ConfigurationTable,
