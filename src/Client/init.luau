@@ -79,7 +79,7 @@ Loads the included commands.
 --]]
 function API:LoadIncludedCommands()
     --Load the Nexus Admin commands.
-    local Categories = {"Administrative", "BasicCommands", "UsefulFunCommands", "PersistentCommands", "DefaultUtil"}
+    local Categories = {"Administrative", "BasicCommands", "UsefulFunCommands", "PersistentCommands"}
     for _,Category in Categories do
         --[[
         Loads a module.
