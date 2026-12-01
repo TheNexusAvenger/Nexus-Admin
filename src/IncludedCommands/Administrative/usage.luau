@@ -26,8 +26,6 @@ return {
             "",
             "Cmdr information: https://eryn.io/Cmdr/",
             "Nexus Admin information: https://github.com/thenexusavenger/nexus-admin",
-            "",
-            `Server location: {game.ServerRegion == "" and "(None)" or game.ServerRegion}`
         })
         Window:EnableResizing()
         Window:EnableClosing()
