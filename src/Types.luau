@@ -106,6 +106,7 @@ export type CmdrRegistry = {
     RegisterHook: (self: CmdrRegistry, HookName: "BeforeRun" | "AfterRun", Callback: (Context: CmdrCommandContext) -> (string?), Priority: number?) -> (),
     GetStore: (self: CmdrRegistry, Name: string) -> ({[any]: any}),
     _commands: {[string]: CmdrCommandDefinition},
+    _commandsArray: {},
 }
 
 export type CmdrDispatcher = {

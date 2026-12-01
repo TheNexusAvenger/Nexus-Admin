@@ -64,15 +64,30 @@ function ClientRegistry.LoadCommand(self: ClientRegistry, CommandData: Types.Nex
                 table.insert(CmdrCommandData.Args, i, Argument)
             end
         end
-
-        --Save to the existing command.
-        for Key, Value in CmdrCommandData :: {[any]: any} do
-            ExistingCommand[Key] = Value
-        end
-    else
-        --Register the command for the first time.
-        self.Cmdr.Registry:RegisterCommandObject(CmdrCommandData)
     end
+
+    --Remove the existing command.
+    --This is required to avoid warnings for re-registering.
+    if ExistingCommand then
+        --Remove the command.
+        local CommandsArray = self.Cmdr.Registry._commandsArray
+        for i = #CommandsArray, 1, -1 do
+            if CommandsArray[i] ~= ExistingCommand then continue end
+            table.remove(CommandsArray, i)
+            break
+        end
+        self.Cmdr.Registry._commands[CmdrCommandData.Name] = nil
+
+        --Remove the existing aliases.
+        if ExistingCommand.Aliases then
+            for _, Alias in ExistingCommand.Aliases do
+                self.Cmdr.Registry._commands[string.lower(Alias)] = nil
+            end
+        end
+    end
+
+    --Register the command.
+    self.Cmdr.Registry:RegisterCommandObject(CmdrCommandData)
 end
 
 --[[
