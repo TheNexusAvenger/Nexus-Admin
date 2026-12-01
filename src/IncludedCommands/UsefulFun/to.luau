@@ -10,26 +10,30 @@ return {
     Description = "Teleports you to another player.",
     Arguments = {
         {
-            Type = "nexusAdminPlayers",
+            Type = "nexusAdminPlayers @ positionVector3",
             Name = "Player",
             Description = "Player to teleport to.",
         },
     },
-    ServerRun = function(CommandContext: Types.CmdrCommandContext, TargetPlayers: {Player})
+    ServerRun = function(CommandContext: Types.CmdrCommandContext, Destination: {Player} | Vector3)
         local Util = IncludedCommandUtil.ForContext(CommandContext)
 
         --Get the target location.
         local TargetLocation
         local TargetPlayer
-        for _, NewTargetPlayer in TargetPlayers do
-            if NewTargetPlayer.Character then
-                local HumanoidRootPart = NewTargetPlayer.Character:FindFirstChild("HumanoidRootPart") :: BasePart
-                if HumanoidRootPart then
-                    TargetPlayer = NewTargetPlayer
-                    TargetLocation = HumanoidRootPart.CFrame
-                    break
+        if typeof(Destination) == "table" then
+            for _, NewTargetPlayer in Destination do
+                if NewTargetPlayer.Character then
+                    local HumanoidRootPart = NewTargetPlayer.Character:FindFirstChild("HumanoidRootPart") :: BasePart
+                    if HumanoidRootPart then
+                        TargetPlayer = NewTargetPlayer
+                        TargetLocation = HumanoidRootPart.CFrame
+                        break
+                    end
                 end
             end
+        else
+            TargetLocation = CFrame.new(Destination)
         end
 
         --Telelport the executing player.
