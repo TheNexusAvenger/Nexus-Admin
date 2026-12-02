@@ -20,18 +20,22 @@ return function()
         MockPlayers = {
             {
                 Name = "Player1",
+                DisplayName = "TestPlayer",
                 UserId = 1,
             },
             {
                 Name = "Player2",
+                DisplayName = "Player2",
                 UserId = 2,
             },
             {
                 Name = "Player3",
+                DisplayName = "Player3",
                 UserId = 3,
             },
             {
                 Name = "Player4",
+                DisplayName = "Player4",
                 UserId = 4,
             },
         }
@@ -52,12 +56,15 @@ return function()
                 },
                 Util = {
                     MakeFuzzyFinder = function(Input)
-                        return function(): {any}
+                        return function(Search): {any}
                             if Input[1] == MockTeam then
                                 return {MockTeam}
-                            else
+                            elseif string.lower(Search) == "player1" then
+                                return {MockPlayers[1]}
+                            elseif not string.find(Search, "@") then
                                 return {MockPlayers[1], MockPlayers[2], MockPlayers[3]}
                             end
+                            return {}
                         end
                     end,
                     GetNames = function(Input)
@@ -100,6 +107,10 @@ return function()
             expect(Valid).to.equal(true)
             expect(Message).to.equal("No players were found matching that query.")
 
+            Valid, Message = TestNexusAdminPlayers.Validate(TestNexusAdminPlayers.Transform("TestPlayer (@Player1)", MockPlayers[1]))
+            expect(Valid).to.equal(true)
+            expect(Message).to.equal("No players were found matching that query.")
+
             --Tests the results for teams.
             Valid, Message = TestNexusAdminPlayers.Validate(TestNexusAdminPlayers.Transform("%test", MockPlayers[1]))
             expect(Valid).to.equal(true)
@@ -130,6 +141,10 @@ return function()
             --Test the players.
             expectTableEqual(TestNexusAdminPlayers.Autocomplete(TestNexusAdminPlayers.Transform("someName", MockPlayers[1])), {"Player1", "Player2", "Player3"})
 
+            --Tests the results for players with full names.
+            --This is intended to handle `hover` with Cmdr 1.13.0 and newer using full names.
+            expectTableEqual(TestNexusAdminPlayers.Autocomplete(TestNexusAdminPlayers.Transform("TestPlayer (@Player1)", MockPlayers[1])), {"Player1"})
+
             --Test the teams.
             expectTableEqual(TestNexusAdminPlayers.Autocomplete(TestNexusAdminPlayers.Transform("%test", MockPlayers[1])), {"%TestTeam"})
         end)
@@ -157,6 +172,10 @@ return function()
             
             --Test the players.
             expectTableEqual(TestNexusAdminPlayers.Parse(TestNexusAdminPlayers.Transform("someName", MockPlayers[1])), {MockPlayers[1], MockPlayers[2], MockPlayers[3]})
+
+            --Tests the results for players with full names.
+            --This is intended to handle `hover` with Cmdr 1.13.0 and newer using full names.
+            expectTableEqual(TestNexusAdminPlayers.Parse(TestNexusAdminPlayers.Transform("TestPlayer (@Player1)", MockPlayers[1])), {MockPlayers[1]})
 
             --Test the teams.
             expectTableEqual(TestNexusAdminPlayers.Parse(TestNexusAdminPlayers.Transform("%test", MockPlayers[1])), {MockPlayers[1], MockPlayers[3]})

@@ -78,9 +78,17 @@ return function(API: Types.NexusAdminApi, TestPlayersService: Players, TestTeams
         Listable = true,
 
         --[[
-        Transforms the string to a list of fast flags.
+        Transforms the string to a list of players.
         --]]
         Transform = function(Text: string, Executor: Player): {Text: string, Executor: Player}
+            --Convert the name from a display name and name to just a name.
+            --This was added for Cmdr 1.13.0 due to `hover` changing the format to use full names.
+            local NonDisplayName = string.match(Text, "[^%s]+%s+%(@([^%)]+)%)")
+            if NonDisplayName then
+                Text = NonDisplayName
+            end
+
+            --Return the transform.
             return {Text = Text, Executor = Executor}
         end,
 
