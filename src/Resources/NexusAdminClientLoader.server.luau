@@ -9,6 +9,7 @@ local ContextActionService = game:GetService("ContextActionService")
 local NexusAdminClient = require(ReplicatedStorage:WaitForChild("NexusAdminClient")) :: {
     Cmdr: {
         SetActivationKeys: (self: any, {Enum.KeyCode}) -> (),
+        _interface: any,
     },
     Authorization: {
         IsPlayerAuthorized: (self: any, Player: Player, AdminLevel: number) -> (boolean),
@@ -26,6 +27,12 @@ local NexusAdminClient = require(ReplicatedStorage:WaitForChild("NexusAdminClien
 NexusAdminClient.Cmdr:SetActivationKeys(NexusAdminClient.Configuration.ActivationKeys)
 NexusAdminClient.Registry:LoadServerCommands()
 NexusAdminClient:LoadIncludedCommands()
+
+--Patch the Cmdr window to not lock inputs when long-running commands are running.
+local ProcessEntry = NexusAdminClient.Cmdr._interface.Window._processEntry
+NexusAdminClient.Cmdr._interface.Window._processEntry = function(...)
+    task.spawn(ProcessEntry, ...)
+end
 
 --Roblox's Keyboard Navigation collides with the original default keybind of \.
 --To get around this, navigation is disabled when \ is pressed, the user is an admin, and it is an activation key.
