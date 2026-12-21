@@ -32,6 +32,7 @@ NexusAdminClient:LoadIncludedCommands()
 local ProcessEntry = NexusAdminClient.Cmdr._interface.Window._processEntry
 NexusAdminClient.Cmdr._interface.Window._processEntry = function(...)
     task.spawn(ProcessEntry, ...)
+    task.wait() --Prevents duplicate input process on Sober.
 end
 
 --Roblox's Keyboard Navigation collides with the original default keybind of \.
