@@ -37,7 +37,8 @@ return function()
         } :: {any}
 
         (TestServerAuthorization :: any).GroupService = {
-            GetGroupsAsync = function(self, Id)
+            GetGroupsAsync = function(self, User: User)
+                local Id = User.Id
                 if Id == 3 then
                     return {
                         {
