@@ -25,7 +25,7 @@ return {
         TextList:EnableSearching()
 
         local function UpdateText()
-            local Positions = {}
+            local Positions = {} :: {string}
             for _, Player in Players do
                 local Character = Player.Character
                 if Character then
@@ -41,7 +41,7 @@ return {
                 end
             end
             table.sort(Positions,function(a, b) return string.lower(a) < string.lower(b) end)
-            TextList:SetLines(Positions)
+            TextList:SetLines(Positions :: any)
         end
 
         task.spawn(UpdateText)

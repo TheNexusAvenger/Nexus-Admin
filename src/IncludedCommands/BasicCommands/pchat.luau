@@ -19,7 +19,7 @@ local function ParseChatName(Name: string): {Player}
     for _, UserIdString in string.split(Name, "_") do
         local UserId = tonumber(UserIdString)
         if not UserId then continue end
-        local Player = Players:GetPlayerByUserId(UserId)
+        local Player = Players:GetPlayerByUserId(User.fromId(UserId))
         if not Player then continue end
         table.insert(ChatPlayers, Player)
     end
@@ -111,7 +111,7 @@ return {
         TextChannels.ChildAdded:Connect(function(TextChannel)
             if not TextChannel:IsA("TextChannel") then return end
             local TextChannelPlayers = ParseChatName(TextChannel.Name)
-            if not table.find(TextChannelPlayers, Players.LocalPlayer) then return end
+            if not table.find(TextChannelPlayers, Players.LocalPlayer :: Player) then return end
 
             --Create the chat log for use in the text list.
             local ChatName = TextChannel.Name
@@ -169,7 +169,7 @@ return {
         for _, Player in Players do
             --Show a message if the users can't chat.
             local Worked, CanChat = pcall(function()
-                return TextChatService:CanUsersDirectChatAsync(CommandContext.Executor.UserId, {Player.UserId})
+                return TextChatService:CanUsersDirectChatAsync(CommandContext.Executor.User, {Player.UserId})
             end)
             if not Worked then
                 warn(`Failed to check if {CommandContext.Executor.UserId} can direct chat with {Player.UserId} because "{CanChat}"`)
@@ -187,9 +187,9 @@ return {
                 local NewTextChannel = Instance.new("TextChannel")
                 NewTextChannel.Name = TextChannelName
                 NewTextChannel.Parent = TextChannels
-                NewTextChannel:AddUserAsync(Player1Id)
+                NewTextChannel:AddUserAsync(User.fromId(Player1Id))
                 if Player1Id ~= Player2Id then
-                    NewTextChannel:AddUserAsync(Player2Id)
+                    NewTextChannel:AddUserAsync(User.fromId(Player2Id))
                 end
             end
         end

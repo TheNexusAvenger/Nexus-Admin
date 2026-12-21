@@ -6,8 +6,8 @@ local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TextService = game:GetService("TextService")
-local EventContainer = ReplicatedStorage:WaitForChild("NexusAdminEvents")
-local AdminItemContainer = Workspace:WaitForChild("NexusAdminItemContainer")
+local EventContainer = ReplicatedStorage:WaitForChild("NexusAdminEvents") :: Folder
+local AdminItemContainer = Workspace:WaitForChild("NexusAdminItemContainer") :: Folder
 
 
 
@@ -34,8 +34,8 @@ end
 --Initialize the resources.
 local Types = require(script:WaitForChild("Types"))
 local Cmdr = require(ReplicatedStorage:WaitForChild("CmdrClient")) :: Types.Cmdr
-local Configuration = (require(script:WaitForChild("Common"):WaitForChild("Configuration")) :: Types.Configuration).new(ConvertStringIndexesToNumbers(EventContainer:WaitForChild("GetConfiguration"):InvokeServer()))
-local Authorization = require(script:WaitForChild("ClientAuthorization")).new(Configuration,EventContainer)
+local Configuration = (require(script:WaitForChild("Common"):WaitForChild("Configuration")) :: Types.Configuration).new(ConvertStringIndexesToNumbers((EventContainer:WaitForChild("GetConfiguration") :: RemoteFunction):InvokeServer()))
+local Authorization = require(script:WaitForChild("ClientAuthorization")).new(Configuration, EventContainer)
 local Filter = require(script:WaitForChild("Common"):WaitForChild("Filter")).new() :: Types.Filter
 local Messages = require(script:WaitForChild("ClientMessages")).new(EventContainer) :: Types.MessagesClient
 local Registry = require(script:WaitForChild("ClientRegistry")).new(Authorization, Configuration, Messages, Cmdr, EventContainer)
@@ -103,12 +103,12 @@ function API:LoadIncludedCommands()
     --This is done in the background to ensure alias is registered.
     task.spawn(function()
         --Wait for alias to be registered for the AutoExecs.
-        local ClientCmdrCommands = API.EventContainer:WaitForChild("ClientCmdrCommands", 10 ^ 99)
+        local ClientCmdrCommands = API.EventContainer:WaitForChild("ClientCmdrCommands", 10 ^ 99) :: Folder
         while not Cmdr.Registry:GetCommand("alias") do task.wait() end
 
         --Patch help to remove cmds and commands aliases.
         --These collide with Nexus Admin's cmds command. Before V.2.10.3, Nexus Admin's commands took priority.
-        local HelpCommand = require(ClientCmdrCommands:WaitForChild("help", 10 ^ 99)) :: any
+        local HelpCommand = require(ClientCmdrCommands:WaitForChild("help", 10 ^ 99) :: ModuleScript) :: any
         HelpCommand.Aliases = {}
 
         --Load the modules.
@@ -124,9 +124,10 @@ function API:LoadIncludedCommands()
 end
 
 --Initialize the optional UI.
-require(script:WaitForChild("UI"):WaitForChild("Messages"))(API :: any, Players.LocalPlayer)
-require(script:WaitForChild("UI"):WaitForChild("ChatExecuting"))(API :: any, Players.LocalPlayer)
-require(script:WaitForChild("UI"):WaitForChild("Tooltip"))(API :: any, Players.LocalPlayer)
+local Player = Players.LocalPlayer :: Player
+require(script:WaitForChild("UI"):WaitForChild("Messages"))(API :: any, Player)
+require(script:WaitForChild("UI"):WaitForChild("ChatExecuting"))(API :: any, Player)
+require(script:WaitForChild("UI"):WaitForChild("Tooltip"))(API :: any, Player)
 
 --Add the API fetchers.
 function _G.NexusAdmin_GetLocalAPI()
@@ -138,14 +139,14 @@ function _G.GetNexusAdminClientAPI()
 end
 
 --Add the deprecated methods.
-local StaticContainer: ScreenGui = nil
+local StaticContainer: ScreenGui? = nil
 function API.GetAdminGuiContainer()
     warn("NexusAdminClientAPI.GetAdminGuiContainer() is deprecated as of V.2.0.0. ScreenGuis should be created.")
     --Create the GUI.
     if not StaticContainer or not StaticContainer.Parent then
         local NewStaticContainer = Instance.new("ScreenGui")
         NewStaticContainer.Name = "NexusAdminStaticGui"
-        NewStaticContainer.Parent = Players.LocalPlayer:FindFirstChild("PlayerGui")
+        NewStaticContainer.Parent = Player:FindFirstChild("PlayerGui")
         StaticContainer = NewStaticContainer
     end
 

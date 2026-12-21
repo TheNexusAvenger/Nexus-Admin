@@ -40,7 +40,7 @@ end
 Adds native messages.
 --]]
 local function AddNativeMessages(API: Types.NexusAdminApiClient, Player: Player): ()
-    local NexusAdminMessagesScreenGui = nil
+    local NexusAdminMessagesScreenGui: ScreenGui? = nil
     
     --Connect displaying messages.
     (API.EventContainer:WaitForChild("MessageEvents"):WaitForChild("DisplayMessageLoopback") :: BindableEvent).Event:Connect(function(TopText: string, Message: string, DisplayTime: number?)
@@ -60,7 +60,8 @@ local function AddNativeMessages(API: Types.NexusAdminApiClient, Player: Player)
             end
 
             --Create the text.
-            local TextSize = math.max(MINIMUM_TEXT_SIZE, NexusAdminMessagesScreenGui.AbsoluteSize.Y * 0.05)
+            local CurrentNexusAdminMessagesScreenGui = NexusAdminMessagesScreenGui :: ScreenGui
+            local TextSize = math.max(MINIMUM_TEXT_SIZE, CurrentNexusAdminMessagesScreenGui.AbsoluteSize.Y * 0.05)
             local TextLabel = Instance.new("TextLabel")
             TextLabel.BackgroundTransparency = 0.5
             TextLabel.BorderSizePixel = 0
@@ -91,8 +92,8 @@ local function AddNativeMessages(API: Types.NexusAdminApiClient, Player: Player)
             TopTextLabel.Parent = TextLabel
             
             --Connect the event for resizing.
-            local Event = NexusAdminMessagesScreenGui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
-                TextSize = math.max(MINIMUM_TEXT_SIZE, NexusAdminMessagesScreenGui.AbsoluteSize.Y * 0.05)
+            local Event = CurrentNexusAdminMessagesScreenGui:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+                TextSize = math.max(MINIMUM_TEXT_SIZE, CurrentNexusAdminMessagesScreenGui.AbsoluteSize.Y * 0.05)
                 TextLabel.TextSize = TextSize
                 TopTextLabel.Size = UDim2.new(1, 0, 0, TextSize)
                 TopTextLabel.TextSize = TextSize
@@ -120,7 +121,7 @@ Adds native hints.
 local function AddNativeHints(API: Types.NexusAdminApiClient, Player: Player): ()
     local HintHeight = MINIMUM_TEXT_SIZE
     local HintsQueue = {} :: {{Frame: TextLabel, Duration: number}}
-    local NexusAdminHintsScreenGui = nil
+    local NexusAdminHintsScreenGui: ScreenGui? = nil
 
     --[[
     Updates the position of the hints.
@@ -449,9 +450,9 @@ local function AddAdminLevelNotifications(API: Types.NexusAdminApiClient, Player
 
             --Display a message.
             if IsAuthorized then
-                API.Messages:DisplayNotification("Nexus Admin", `You are an admin. Use {API.Configuration.CommandPrefix}cmds or !cmds to view the commands. Use !usage to view using the system.`, 10)
+                (API.Messages :: Types.MessagesClient):DisplayNotification("Nexus Admin", `You are an admin. Use {API.Configuration.CommandPrefix}cmds or !cmds to view the commands. Use !usage to view using the system.`, 10)
             else
-                API.Messages:DisplayNotification("Nexus Admin", "Your admin level has changed and you no longer are an admin.", 5)
+                (API.Messages :: Types.MessagesClient):DisplayNotification("Nexus Admin", "Your admin level has changed and you no longer are an admin.", 5)
             end
         end
     end

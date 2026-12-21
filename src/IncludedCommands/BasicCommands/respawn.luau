@@ -17,7 +17,7 @@ return {
     ServerRun = function(CommandContext: Types.CmdrCommandContext, Players: {Player})
         for _, Player in Players do
             pcall(function()
-                Player:LoadCharacter()
+                Player:LoadCharacterAsync()
             end)
         end
     end

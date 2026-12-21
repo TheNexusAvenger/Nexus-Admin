@@ -22,7 +22,7 @@ return {
         --Connect the remote function.
         local GetConsistencyData = require(script.Parent.Parent:WaitForChild("Resources"):WaitForChild("GetConsistencyData"));
         (Api.EventContainer:WaitForChild("CheckConsistency") :: RemoteFunction).OnClientInvoke = function()
-            return GetConsistencyData(Players.LocalPlayer)
+            return GetConsistencyData(Players.LocalPlayer :: Player)
         end
     end,
     ServerLoad = function(Api: Types.NexusAdminApiServer)

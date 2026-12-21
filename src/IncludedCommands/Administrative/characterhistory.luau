@@ -73,7 +73,8 @@ return {
                 task.wait(0.5)
 
                 --Ignore if the character does not exist.
-                local Character = Players.LocalPlayer.Character :: Model
+                local Player = Players.LocalPlayer :: Player
+                local Character = Player.Character :: Model
                 if not Character then continue end
                 local Humanoid = Character:FindFirstChildOfClass("Humanoid") :: Humanoid
                 local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart") :: BasePart
@@ -193,7 +194,7 @@ return {
         local CharacterHistoryScreenGui = Instance.new("ScreenGui")
         CharacterHistoryScreenGui.Name = "CharacterHistoryView"
         CharacterHistoryScreenGui.ResetOnSpawn = false
-        CharacterHistoryScreenGui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+        CharacterHistoryScreenGui.Parent = (Players.LocalPlayer :: Player):WaitForChild("PlayerGui")
 
         local CurrentDisplayCenter: BasePart? = nil
         local CurrentInfoCenter: BasePart? = nil

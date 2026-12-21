@@ -3,7 +3,7 @@
 
 local RunService = game:GetService("RunService")
 
-local ArgumentParser = nil
+local ArgumentParser: any? = nil
 local Types = require(script.Parent.Parent:WaitForChild("Types"))
 local Authorization = require(script.Parent:WaitForChild("Authorization"))
 local Configuration = require(script.Parent:WaitForChild("Configuration"))
@@ -106,7 +106,7 @@ the command can't be run.
 function Registry.PerformBeforeRun(self: Registry, CommandContext: Types.CmdrCommandContext): (string?)
     --Get the command data.
     if not self.CommandsByGroup[CommandContext.Group] then
-        return
+        return nil
     end
     local CommandData
     for _, NewCommandData in self.CommandsByGroup[CommandContext.Group] do
@@ -122,7 +122,7 @@ function Registry.PerformBeforeRun(self: Registry, CommandContext: Types.CmdrCom
         end
     end
     if not CommandData then
-        return
+        return nil
     end
 
     --Return if there is no executor.
@@ -160,11 +160,12 @@ function Registry.CreateRunMethod(self: Registry, CommandData: Types.NexusAdminC
             end
 
             --Call the function.
+            local OnCommandInvoked = (CommandData :: any).OnCommandInvoked :: (...any) -> (string?)
             if CommandData.Arguments then
                 warn(`Command.OnCommandInvoked with Arguments (used in {CmdrData.Name or ""}) is deprecated as of V.1.1.0. Command:Run(CommandContext) should be used instead.`)
-                return (CommandData :: any).OnCommandInvoked(CommandContext.Executor,CommandContext.RawText,unpack(ArgumentParser:StringToArguments(ArgumentsString,CommandData.Arguments,CommandContext.Executor,(CommandData :: any).IgnoreFilter)))
+                return OnCommandInvoked(CommandContext.Executor, CommandContext.RawText, unpack(ArgumentParser:StringToArguments(ArgumentsString, CommandData.Arguments, CommandContext.Executor, (CommandData :: any).IgnoreFilter)))
             else
-                return (CommandData :: any).OnCommandInvoked(CommandContext.Executor,CommandContext.RawText,ArgumentParser:CreateParser(ArgumentsString,CommandContext.Executor))
+                return OnCommandInvoked(CommandContext.Executor, CommandContext.RawText, ArgumentParser:CreateParser(ArgumentsString, CommandContext.Executor))
             end
         end
         return nil
@@ -244,15 +245,15 @@ function Registry.RegisterIncludedCommand(self: Registry, ModuleScript: ModuleSc
     if RunService:IsServer() then
         RunFunction = CommandData.Run or CommandData.ServerRun or function() end
     end
-    CommandData.Run = function(_, ...) return RunFunction(...) end
+    CommandData.Run = function(_, ...) return (RunFunction :: (...any) -> (...any))(...) end
     CommandData.ClientRun = nil
     CommandData.ServerRun = nil
 
     --Load the command.
     if RunService:IsServer() and CommandData.ServerLoad then
-        CommandData.ServerLoad(Api)
+        (CommandData.ServerLoad :: (Types.NexusAdminApi) -> ())(Api)
     elseif RunService:IsClient() and CommandData.ClientLoad then
-        CommandData.ClientLoad(Api)
+        (CommandData.ClientLoad :: (Types.NexusAdminApi) -> ())(Api)
     end
     self:LoadCommand(CommandData)
 
@@ -279,31 +280,31 @@ function Registry.SetUpEnumValue(self: Registry, ChildValue: StringValue): ()
 
     --Register the types.
     self.Cmdr.Registry:RegisterType(ChildValue.Name, {
-        Transform = function(Text, Executor)
+        Transform = function(Text: string, Executor: Player)
             return FuzzyFinder(Text)
         end,
-        Validate = function(Values)
+        Validate = function(Values: {string})
             return #Values > 0, "No values were found matching that query."
         end,
-        Autocomplete = function(Values)
+        Autocomplete = function(Values: {string})
             return Values
         end,
-        Parse = function(Values)
+        Parse = function(Values: {string})
             return Values[1]
         end,
     } :: any)
     self.Cmdr.Registry:RegisterType(`{ChildValue.Name}s`, {
         Listable = true,
-        Transform = function(Text, Executor)
+        Transform = function(Text: string, Executor: Player)
             return FuzzyFinder(Text)
         end,
-        Validate = function(Values)
+        Validate = function(Values: {string})
             return #Values > 0, "No values were found matching that query."
         end,
-        Autocomplete = function(Values)
+        Autocomplete = function(Values: {string})
             return Values
         end,
-        Parse = function(Values)
+        Parse = function(Values: {string})
             return Values
         end,
     } :: any)

@@ -42,7 +42,7 @@ return {
             Api.CommandData.BannedUserIds[UserId] = {Reason, "NAME NOT FETCHED", "NAME NOT FETCHED"}
             task.spawn(function()
                 pcall(function()
-                    local Name = Players:GetNameFromUserIdAsync(UserId)
+                    local Name = Players:GetNameFromUserIdAsync(User.fromId(UserId))
                     Api.CommandData.BannedUserIds[UserId][2] = string.lower(Name)
                     Api.CommandData.BannedUserIds[UserId][3] = Name
                 end)

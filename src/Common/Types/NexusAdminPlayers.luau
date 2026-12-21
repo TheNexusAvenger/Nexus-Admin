@@ -12,7 +12,7 @@ return function(API: Types.NexusAdminApi, TestPlayersService: Players, TestTeams
     local Teams = TestTeamsService or game:GetService("Teams")
     local ExactShorthands = {} :: {[string]: (Text: string, Executor: Player, Players: {Player}) -> ({Player})}
     local PatternShorthands = {} :: {[string]: (Text: string, Executor: Player, Players: {Player}) -> ({Player})}
-    local NexusAdminPlayersType = nil
+    local NexusAdminPlayersType: any = nil
 
     --[[
     Returns the players to operate on.
@@ -47,7 +47,7 @@ return function(API: Types.NexusAdminApi, TestPlayersService: Players, TestTeams
 
         --Return the teams.
         local PreFilterText = string.match(Text, "([^%[]+)%[.+%]$") or Text
-        return API.Cmdr.Util.MakeFuzzyFinder(Teams:GetTeams())(string.sub(PreFilterText, 2))
+        return API.Cmdr.Util.MakeFuzzyFinder(Teams:GetTeams() :: {Instance})(string.sub(PreFilterText, 2))
     end
 
     --[[

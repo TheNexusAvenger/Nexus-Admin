@@ -48,12 +48,12 @@ function ServerLogsRegistry.new(Authorization: Types.Authorization, NexusAdminRe
         --Get the log.
         local LogData = self.Logs[LogName]
         if not LogData then
-            return "Log not found"
+            return "Log not found", nil
         end
 
         --Check if the player is authorized.
         if LogData.MinimumAdminLevel and not Authorization:IsPlayerAuthorized(Player, LogData.MinimumAdminLevel) then
-            return "Unauthorized"
+            return "Unauthorized", nil
         end
 
         --Add the players to the listeners.

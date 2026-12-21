@@ -37,7 +37,7 @@ return {
                 Player:Kick("Server was locked by an admin. Please try again later.")
                 for _, Admin in Players:GetPlayers() do
                     if Api.Authorization:GetAdminLevel(Admin) >= Api.CommandData.MinimumAdminLevel then
-                        Api.Messages:DisplayHint(Admin, `{Player.Name} ({Player.DisplayName}, {Player.UserId}) tried to enter the server. ({PlayerLevel} < {Api.CommandData.MinimumAdminLevel})`)
+                        (Api.Messages :: Types.MessagesServer):DisplayHint(Admin, `{Player.Name} ({Player.DisplayName}, {Player.UserId}) tried to enter the server. ({PlayerLevel} < {Api.CommandData.MinimumAdminLevel})`)
                     end
                 end
             end

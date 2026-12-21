@@ -6,6 +6,16 @@ local Players = game:GetService("Players")
 local IncludedCommandUtil = require(script.Parent.Parent:WaitForChild("IncludedCommandUtil"))
 local Types = require(script.Parent.Parent.Parent:WaitForChild("Types"))
 
+type AdminEntry = {
+    Name: string,
+    Level: number,
+    Players: {Player}
+}
+type Line = {
+    Text: string,
+    Font: Enum.Font?,
+}
+
 return {
     Keyword = "admins",
     Category = "Administrative",
@@ -18,21 +28,21 @@ return {
         local Window = Api.Window:CreateWindow("Admins")
         local TextList = Window:AddTextList()
 
-        local function FilterAdmins(SearchTerm: string, _: {{[string]: any}})
+        local function FilterAdmins(SearchTerm: string)
             SearchTerm = string.lower(SearchTerm)
 
             --Populate the data and sort by the level.
-            local AdminLevelsData = {}
+            local AdminLevelsData = {} :: {AdminEntry}
             for AdminLevel, LevelName in Api.Configuration.AdminNames do
                 if AdminLevel >= 0 then
-                    table.insert(AdminLevelsData,{
+                    table.insert(AdminLevelsData, {
                         Name = LevelName,
                         Level = AdminLevel,
                         Players = {},
-                    })
+                    } :: AdminEntry)
                 end
             end
-            table.sort(AdminLevelsData, function(a, b) return a.Level > b.Level end)
+            table.sort(AdminLevelsData, function(a: AdminEntry, b: AdminEntry) return a.Level > b.Level end)
 
             --Determine the highest levels for all the players.
             for _, Player in Players:GetPlayers() do
@@ -47,7 +57,7 @@ return {
             end
 
             --Create and return the lines.
-            local Lines = {} :: {{[string]: any}}
+            local Lines = {} :: {Line}
             for _, LevelData in AdminLevelsData do
                 table.insert(Lines, {Text = `{LevelData.Name} ({LevelData.Level})`, Font = Enum.Font.SourceSansBold})
                 if #LevelData.Players == 0 then
@@ -65,7 +75,7 @@ return {
         end
 
         local function UpdateText()
-            TextList:SetLines(FilterAdmins("", {}))
+            TextList:SetLines(FilterAdmins("") :: {any})
         end
 
         TextList:EnableSearching(FilterAdmins)

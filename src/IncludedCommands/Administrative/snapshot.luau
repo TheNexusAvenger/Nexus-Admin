@@ -26,7 +26,7 @@ return {
     ClientLoad = function(Api: Types.NexusAdminApi)
         (Api.EventContainer:WaitForChild("GetClientViewRemoteFunction") :: RemoteFunction).OnClientInvoke = function()
             --Get the ScreenGuis.
-            local PlayerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+            local PlayerGui = (Players.LocalPlayer :: Player):WaitForChild("PlayerGui")
             local SnapshotRootFolder = PlayerGui:FindFirstChild("NexusAdmin_Snapshots")
             local BaseScreenGuis = {}
             local ScreenGuis = {}
@@ -49,7 +49,7 @@ return {
             end
     
             --Determine the screen resolution.
-            local Resolution = Workspace.CurrentCamera.ViewportSize
+            local Resolution = (Workspace.CurrentCamera :: Camera).ViewportSize
             if #ScreenGuis > 0 then
                 Resolution = ScreenGuis[1].AbsoluteSize
             end
@@ -58,7 +58,7 @@ return {
             return {
                 ScreenSizeX = Resolution.X,
                 ScreenSizeY = Resolution.Y,
-                ScreenGuis = Serialization:Serialize(ScreenGuis, function(Ins)
+                ScreenGuis = Serialization:Serialize(ScreenGuis, function(Ins): boolean
                     return Ins:IsA("GuiObject") and not Ins.Visible
                 end),
             }
@@ -86,10 +86,10 @@ return {
         local Api = Util:GetClientApi()
 
         --Determine the offset.
-        local PlayerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+        local PlayerGui = (Players.LocalPlayer :: Player):WaitForChild("PlayerGui")
         local Offset = 0
         for _, Folder in PlayerGui:GetChildren() do
-            local SnapshotBackground = Folder:FindFirstChild("SnapshotBackground")
+            local SnapshotBackground = Folder:FindFirstChild("SnapshotBackground") :: ScreenGui?
             if Folder:IsA("Folder") and SnapshotBackground then
                 Offset = math.max(Offset, SnapshotBackground.DisplayOrder)
             end
@@ -97,11 +97,12 @@ return {
         Offset = Offset + 1000
 
         --Create the containers.
-        local SnapshotRootFolder = PlayerGui:FindFirstChild("NexusAdmin_Snapshots")
+        local SnapshotRootFolder = PlayerGui:FindFirstChild("NexusAdmin_Snapshots") :: Folder
         if not SnapshotRootFolder then
-            SnapshotRootFolder = Instance.new("Folder")
-            SnapshotRootFolder.Name = "NexusAdmin_Snapshots"
-            SnapshotRootFolder.Parent = PlayerGui
+            local NewSnapshotRootFolder = Instance.new("Folder")
+            NewSnapshotRootFolder.Name = "NexusAdmin_Snapshots"
+            NewSnapshotRootFolder.Parent = PlayerGui
+            SnapshotRootFolder = NewSnapshotRootFolder
         end
 
         local SnapshotFolder = Instance.new("Folder")

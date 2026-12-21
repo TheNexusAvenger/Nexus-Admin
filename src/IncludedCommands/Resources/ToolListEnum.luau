@@ -12,7 +12,7 @@ local Types = require(script.Parent.Parent.Parent:WaitForChild("Types"))
 
 local ToolListEnum = {}
 ToolListEnum.NexusAdminRegistry = nil :: Types.Registry?
-ToolListEnum.ToolsLookup = {}
+ToolListEnum.ToolsLookup = {} :: {[string]: {BackpackItem}}
 ToolListEnum.ToolChangedEvents = {} :: {RBXScriptConnection}
 
 export type ToolListEnum = typeof(ToolListEnum)
@@ -69,7 +69,7 @@ end
 --[[
 Returns the tools for the given names.
 --]]
-function ToolListEnum.GetTools(self: ToolListEnum, ToolNames: {string}): {Tool}
+function ToolListEnum.GetTools(self: ToolListEnum, ToolNames: {string}): {BackpackItem}
     local ToolSet = {}
     local ToolSetLookup = {}
     for _, ToolName in ToolNames do

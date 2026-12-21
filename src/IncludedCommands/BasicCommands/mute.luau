@@ -24,6 +24,7 @@ return {
         --Handle muted players joining.
         task.spawn(function()
             local TextChannels = TextChatService:WaitForChild("TextChannels", 10 ^ 99)
+            if not TextChannels then return end
             local GeneralChat = TextChannels:WaitForChild("RBXGeneral")
             GeneralChat.ChildAdded:Connect(function(TextSource)
                 if not TextSource:IsA("TextSource") then return end

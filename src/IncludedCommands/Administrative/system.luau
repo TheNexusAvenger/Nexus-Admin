@@ -81,7 +81,7 @@ return {
             --Add the input information.
             table.insert(Output, "Hardware:")
             for _, PropertyName in {"KeyboardEnabled", "MouseEnabled", "TouchEnabled", "GamepadEnabled", "VREnabled", "AccelerometerEnabled", "GyroscopeEnabled"} do
-                table.insert(Output, `{INDENT}{PropertyName}: {TryGet(function() return UserInputService[PropertyName] end)}`)
+                table.insert(Output, `{INDENT}{PropertyName}: {TryGet(function() return (UserInputService :: any)[PropertyName] end)}`)
                 if PropertyName == "GamepadEnabled" then
                     for _, EnumItem in Enum.UserInputType:GetEnumItems() do
                         local EnumItemName = EnumToString(EnumItem)
@@ -100,7 +100,7 @@ return {
             --Add the runtime information.
             table.insert(Output, "Runtime:")
             for _, MethodName in {"IsClient", "IsServer", "IsStudio", "IsEdit", "IsRunMode"} do
-                table.insert(Output, `{INDENT}{MethodName}: {TryGet(function() return RunService[MethodName](RunService) end)}`)
+                table.insert(Output, `{INDENT}{MethodName}: {TryGet(function() return (RunService :: any)[MethodName](RunService) end)}`)
             end
 
             --Return the output.

@@ -57,7 +57,7 @@ Creates an API Window.
 --]]
 function ApiWindow.new(): ApiWindow
     --Create the base window.
-    local Camera = Workspace.CurrentCamera
+    local Camera = Workspace.CurrentCamera :: Camera
     local WindowHeight = math.max(math.ceil(0.5 * Camera.ViewportSize.Y), 5 * MINIMUM_TEXT_SIZE)
     local TopBarHeightPixel = math.ceil(WindowHeight * 0.1)
     local CornerSizePixel = math.floor(TopBarHeightPixel * 0.4)
@@ -65,7 +65,7 @@ function ApiWindow.new(): ApiWindow
     local WindowScreenGui = Instance.new("ScreenGui")
     WindowScreenGui.Name = "NexusAdminWindow"
     WindowScreenGui.ResetOnSpawn = false
-    WindowScreenGui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+    WindowScreenGui.Parent = (Players.LocalPlayer :: Player):WaitForChild("PlayerGui")
 
     local WindowFrame = Instance.new("Frame")
     WindowFrame.BackgroundTransparency = 1
@@ -296,7 +296,7 @@ function ApiWindow.EnableClosing(self: ApiWindow, OnClose: (() -> ())?): ()
             OnClose()
         end
         self:Close()
-    end))
+    end) :: RBXScriptConnection)
 
     --Update the top bar.
     self:UpdateTopBar()
@@ -331,7 +331,7 @@ function ApiWindow.EnableRefreshing(self: ApiWindow, OnRefresh: () -> ()): ()
         OnRefresh()
         task.wait()
         DB = false
-    end))
+    end) :: RBXScriptConnection)
 
     --Update the top bar.
     self:UpdateTopBar()
@@ -365,7 +365,7 @@ Adds a text list to the menu.
 --]]
 function ApiWindow.AddTextList(self: ApiWindow, TextType: ("TextLabel" | "TextBox")?): ApiTextList.ApiTextList
     local TextList = ApiTextList.new(self.ContentsAdorn, self.TextHeight, TextType)
-    table.insert(ApiTextList, TextList)
+    table.insert(self.Instances.TextLists, TextList)
     return TextList
 end
 
@@ -467,7 +467,7 @@ function ApiWindow.Destroy(self: ApiWindow): ()
         self.Instances.CloseButton:Destroy()
     end
     for _, TextList in self.Instances.TextLists do
-        TextList:Destroy()
+        (TextList :: ApiTextList.ApiTextList):Destroy()
     end
 end
 

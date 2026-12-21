@@ -30,7 +30,7 @@ return {
             function Countdown:Start()
                 for i = Duration, 1, -1 do
                     if not self.Active then return end
-                    Api.Messages:DisplayHint(tostring(i), 1)
+                    (Api.Messages :: Types.MessagesClient):DisplayHint(tostring(i), 1)
                     task.wait(1)
                 end
             end
@@ -52,7 +52,7 @@ return {
             --Wait for the previous countdowns to load.
             local PreviousCountdownsValue = IncludedCommandUtil:GetRemote("PreviousCountdowns") :: StringValue
             while PreviousCountdownsValue.Value == "" do
-                wait()
+                task.wait()
             end
 
             --Start the existing countdowns.

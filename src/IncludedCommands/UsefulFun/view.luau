@@ -32,7 +32,7 @@ return {
         if Player then
             if Player.Character then
                 local Humanoid = Player.Character:FindFirstChildOfClass("Humanoid")
-                local Camera = Workspace.CurrentCamera
+                local Camera = Workspace.CurrentCamera :: Camera
                 if Humanoid then
                     Camera.CameraSubject = Humanoid
                     if Player == CommandContext.Executor then
@@ -41,7 +41,7 @@ return {
                         --Set the camera.
                         Camera.CameraType = Enum.CameraType.Track
                         local ViewCharacterAddedEvent = Player.CharacterAdded:Connect(function(Character)
-                            Camera.CameraSubject = Character:WaitForChild("Humanoid")
+                            Camera.CameraSubject = Character:WaitForChild("Humanoid") :: Humanoid
                         end)
                         Api.CommandData.ViewCharacterAddedEvent = ViewCharacterAddedEvent
 

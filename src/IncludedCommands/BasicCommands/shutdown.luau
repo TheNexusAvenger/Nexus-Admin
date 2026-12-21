@@ -16,7 +16,7 @@ return {
 
         --Display the server is shutting down.
         for _,Player in Players:GetPlayers() do
-            Api.Messages:DisplayMessage(Player, "Nexus Admin", "Server is shutting down.")
+            (Api.Messages :: Types.MessagesServer):DisplayMessage(Player, "Nexus Admin", "Server is shutting down.")
         end
         task.wait(1)
 

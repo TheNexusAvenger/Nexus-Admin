@@ -22,7 +22,7 @@ return {
     },
     ClientLoad = function(Api: Types.NexusAdminApiClient)
         (IncludedCommandUtil:GetRemote("DisplayAlert") :: RemoteEvent).OnClientEvent:Connect(function(Message: string)
-            Api.Messages:DisplayNotification("Alert", Message)
+            (Api.Messages :: Types.MessagesClient):DisplayNotification("Alert", Message)
         end)
     end,
     ServerLoad = function(Api: Types.NexusAdminApiServer)

@@ -13,15 +13,15 @@ local ThemedFrame = NexusButton.ThemedFrame
 
 
 
-return function(API, Player)
-    local TooptipContainer
+return function(API, Player: Player)
+    local TooptipContainer: ScreenGui? = nil
 
     --[[
     Adds a tooltip to a frame.
     --]]
     function API.Gui:AddTooltipToFrame(Text, Frame)
-        local Bounds = TextService:GetTextSize(Text, 18, "SourceSans", Vector2.new(4096, 4096))
-        local BoundsXRelative,BoundsYRelative = Bounds.X / 18, Bounds.Y / 18
+        local Bounds = TextService:GetTextSize(Text, 18, Enum.Font.SourceSans, Vector2.new(4096, 4096))
+        local BoundsXRelative, BoundsYRelative = Bounds.X / 18, Bounds.Y / 18
         
         --Create the ScreenGui.
         if not TooptipContainer or not TooptipContainer.Parent then
@@ -70,7 +70,7 @@ return function(API, Player)
         --[[
         Returns if the parent is visible.
         --]]
-        local function ParentsVisible(Frame, X, Y)
+        local function ParentsVisible(Frame: Instance, X: number, Y: number): boolean
             local FrameParent = Frame.Parent
             if FrameParent and FrameParent:IsA("GuiObject") then
                 if not FrameParent.Visible then

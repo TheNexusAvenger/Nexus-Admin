@@ -25,7 +25,7 @@ return {
     },
     ClientLoad = function(Api: Types.NexusAdminApiClient)
         (IncludedCommandUtil:GetRemote("FlingPlayer") :: RemoteEvent).OnClientEvent:Connect(function(RandomVelocity: Vector3)
-            local Character = Players.LocalPlayer.Character
+            local Character = (Players.LocalPlayer :: Player).Character
             if not Character then return end
             local HumanoidRootPart = Character:FindFirstChild("HumanoidRootPart") :: BasePart
             local Humanoid = Character:FindFirstChildOfClass("Humanoid")

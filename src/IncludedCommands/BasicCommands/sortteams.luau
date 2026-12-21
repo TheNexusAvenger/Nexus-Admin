@@ -34,8 +34,9 @@ return {
         local Api = Util:GetApi()
 
         --Sort the players.
-        if Api.CommandData.SortTeamsSortMethod then
-            Players = Api.CommandData.SortTeamsSortMethod(Players)
+        local SortTeamsSortMethod = Api.CommandData.SortTeamsSortMethod :: (({Player}) -> ({Player}))?
+        if SortTeamsSortMethod then
+            Players = SortTeamsSortMethod(Players)
         end
 
         --Assign the players to teams.

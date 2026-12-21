@@ -26,8 +26,8 @@ return {
 
         local function UpdateText()
             --Get the inventories.
-            local Inventories = {}
-            for _,Player in Players do
+            local Inventories = {} :: {string}
+            for _, Player in Players do
                 local Inventory = `{Player.Name}:`
                 
                 --Add the backpack tools.
@@ -56,7 +56,7 @@ return {
 
             --Sort the lines by name.
             table.sort(Inventories, function(a, b) return string.lower(a) < string.lower(b) end)
-            TextList:SetLines(Inventories)
+            TextList:SetLines(Inventories :: {any})
         end
 
         task.spawn(UpdateText)

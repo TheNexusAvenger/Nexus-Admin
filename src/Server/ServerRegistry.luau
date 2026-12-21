@@ -22,7 +22,7 @@ export type ServerRegistry = {
 Creates the server registry.
 --]]
 function ServerRegistry.new(Cmdr: Types.Cmdr, Configuration: Configuration.Configuration, Authorization: Authorization.Authorization, Messages: Types.MessagesServer, Logs: Types.Logs, Time: Types.Time, Filter: Types.FilterServer, NexusAdminRemotes: Folder): ServerRegistry
-    local self = setmetatable(Registry.new(Authorization, Configuration, Messages, Cmdr, NexusAdminRemotes), ServerRegistry) :: ServerRegistry
+    local self = (setmetatable(Registry.new(Authorization, Configuration, Messages, Cmdr, NexusAdminRemotes), ServerRegistry) :: any) :: ServerRegistry
     self.ClientData = {}
 
     --Create the remote objects.
@@ -46,7 +46,7 @@ function ServerRegistry.new(Cmdr: Types.Cmdr, Configuration: Configuration.Confi
     end
 
     --Register the BeforeRun hook for verifying admin levels and logging.
-    self.Cmdr.Registry:RegisterHook("BeforeRun", function(CommandContext: Types.CmdrCommandContext): ()
+    self.Cmdr.Registry:RegisterHook("BeforeRun", function(CommandContext: Types.CmdrCommandContext)
         --Return if a result exists from the common function.
         local BeforeRunResult = self:PerformBeforeRun(CommandContext)
         if BeforeRunResult then
@@ -80,9 +80,10 @@ function ServerRegistry.LoadCommand(self: ServerRegistry, CommandData: Types.Nex
     self.Cmdr.Registry:RegisterCommandObject(CmdrCommandData)
 
     --Load the command.
-    if (CommandData :: any).OnCommandLoad then
+    local OnCommandLoad = (CommandData :: any).OnCommandLoad :: (() -> ())?
+    if OnCommandLoad then
         warn(`OnCommandLoad (used in {CmdrCommandData.Name}) is deprecated as of V.2.0.0. All commands are loaded as of V.2.0.0, so this is no longer needed.`);
-        (CommandData :: any).OnCommandLoad()
+        OnCommandLoad()
     end
 end
 

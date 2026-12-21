@@ -8,7 +8,7 @@ local REQUIRED_LIBRARIES = {
     NexusFeatureFlags = "nexus-feature-flags",
     NexusInstance = "nexus-instance",
     NexusVirtualList = "nexus-virtual-list",
-}
+} :: {[string]: string}
 
 
 
@@ -31,7 +31,7 @@ return function(LoaderScript,Configuration)
                     SourceReference:Clone().Parent = TargetPackages
                 end
                 if SourcePackage then
-                    SourcePackage.Parent:Clone().Parent = Index
+                    (SourcePackage.Parent :: Instance):Clone().Parent = Index
                 end
                 if TargetPackage then
                     TargetPackage:Destroy()

@@ -106,7 +106,7 @@ export type CmdrRegistry = {
     RegisterHook: (self: CmdrRegistry, HookName: "BeforeRun" | "AfterRun", Callback: (Context: CmdrCommandContext) -> (string?), Priority: number?) -> (),
     GetStore: (self: CmdrRegistry, Name: string) -> ({[any]: any}),
     _commands: {[string]: CmdrCommandDefinition},
-    _commandsArray: {},
+    _commandsArray: {any},
 }
 
 export type CmdrDispatcher = {
@@ -139,6 +139,7 @@ export type Cmdr = {
     Registry: CmdrRegistry,
     Dispatcher: CmdrDispatcher,
     Util: CmdrUtil,
+    _defaultCommandsFolder: Folder,
 }
 
 --Nexus Feature Flags
@@ -307,6 +308,7 @@ export type Registry = {
     PerformBeforeRun: (self: Registry, CommandContext: CmdrCommandContext) -> (string?),
     CreateRunMethod: (self: Registry, CommandData: NexusAdminCommandData) -> (CmdrCommandContext, ... any) -> (string?),
     LoadCommand: (self: Registry, CommandData: NexusAdminCommandData) -> (),
+    RegisterIncludedCommand: (self: Registry, ModuleScript: ModuleScript, Api: NexusAdminApiServer | NexusAdminApi, LocalCommandContainer: Folder?) -> (),
     AddEnumType: (self: Registry, Name: string, Options: {string}) -> (),
 }
 

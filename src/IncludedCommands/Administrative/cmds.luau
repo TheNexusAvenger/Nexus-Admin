@@ -4,6 +4,11 @@
 local IncludedCommandUtil = require(script.Parent.Parent:WaitForChild("IncludedCommandUtil"))
 local Types = require(script.Parent.Parent.Parent:WaitForChild("Types"))
 
+type Line = {
+    Text: string,
+    Font: Enum.Font?,
+}
+
 return {
     Keyword = {"cmds","commands"},
     Category = "Administrative",
@@ -17,9 +22,9 @@ return {
         local Window = Api.Window:CreateWindow("Commands")
         local TextList = Window:AddTextList()
 
-        local function FilterCommands(SearchTerm: string, _: {{[string]: any}})
+        local function FilterCommands(SearchTerm: string)
             --Get the commands.
-            local Commands = {} :: {{[string]: any}}
+            local Commands = {} :: {Line}
             local ExistingLines = {}
             local AdminLevel = Api.Authorization:GetAdminLevel(CommandContext.Executor)
             for GroupName, GroupCommands in (Api.Registry :: any).CommandsByGroup do
@@ -67,7 +72,7 @@ return {
         end
 
         local function UpdateText()
-            TextList:SetLines(FilterCommands("", {}))
+            TextList:SetLines(FilterCommands("") :: {any})
         end
 
         TextList:EnableSearching(FilterCommands)

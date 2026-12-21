@@ -77,7 +77,7 @@ function API:Load(ConfigurationTable: {[string]: any}): ()
     FlyState.Parent = LocalIncludedCommands:WaitForChild("Resources")
 
     --Initialize the resources.
-    local Cmdr = require(Packages:WaitForChild("Cmdr"))
+    local Cmdr = require(Packages:WaitForChild("Cmdr")) :: Types.Cmdr
     local Configuration = require(script:WaitForChild("Common"):WaitForChild("Configuration")).new(ConfigurationTable)
     local Authorization = require(script:WaitForChild("Server"):WaitForChild("ServerAuthorization")).new(Configuration, EventContainer);
     (Authorization):InitializePlayers()
@@ -148,7 +148,7 @@ Loads the including commands.
 --]]
 function API.LoadIncludedCommands(self: NexusAdminApi): ()
     --Load the Nexus Admin commands.
-    local IncludedCommands = ReplicatedStorage:WaitForChild("NexusAdminClient"):WaitForChild("IncludedCommands")
+    local IncludedCommands = ReplicatedStorage:WaitForChild("NexusAdminClient"):WaitForChild("IncludedCommands") :: Folder
     local Categories = {"Administrative", "BasicCommands", "BuildUtility", "UsefulFun", "Fun", "Persistent"}
     for _, Category in Categories do
         --Add the scripts.
@@ -178,7 +178,7 @@ function API.LoadIncludedCommands(self: NexusAdminApi): ()
     table.insert(CmdrCommandsToLoad, DefaultCommandsFolder:WaitForChild("help"))
     for _, CommandScript in CmdrCommandsToLoad do
         if not CommandScript:IsA("ModuleScript") or string.find(CommandScript.Name, "Server") then continue end
-        if self.Registry.Cmdr.Registry:GetCommand(CommandScript.Name) then continue end --Prevent loading over Nexus Admin's reimplementations.
+        if self.Cmdr.Registry:GetCommand(CommandScript.Name) then continue end --Prevent loading over Nexus Admin's reimplementations.
         local ServerCommandScript = CmdrUtilityCommands:FindFirstChild(`{CommandScript.Name}Server`)
         local CommandData = require(CommandScript) :: Types.NexusAdminCommandData
         if CommandData.Name == "help" then
@@ -232,22 +232,22 @@ end
 --Add the deprecated API.
 function API.GetConfig()
     warn("NexusAdminServerAPI.GetConfig() is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Configuration:GetRaw() instead.")
-    return API.Configuration:GetRaw()
+    return (API :: NexusAdminApi).Configuration:GetRaw()
 end
 
 function API.AddCommandToLoad(Table)
-    warn("NexusAdminServerAPI.AddCommandToLoad(CommandTable) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Registry:LoadCommand(CommandTable) instead.")
-    API.Registry:LoadCommand(Table)
+    warn("NexusAdminServerAPI.AddCommandToLoad(CommandTable) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Registry:LoadCommand(CommandTable) instead.");
+    (API :: NexusAdminApi).Registry:LoadCommand(Table)
 end
 
 function API.GetLogs()
     warn("NexusAdminServerAPI.GetLogs() is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Logs:GetLogs() instead.")
-    return API.Logs:GetLogs()
+    return (API :: NexusAdminApi).Logs:GetLogs()
 end
 
 function API.AddToLogs(Log)
     warn("NexusAdminServerAPI.AddToLogs(Log) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Logs:Add(Log) instead.")
-    return API.Logs:Add(Log)
+    return (API :: NexusAdminApi).Logs:Add(Log)
 end
 
 function API.GetAdmins(GetRaw)
@@ -256,42 +256,42 @@ end
 
 function API.GetAdminLevel(Player)
     warn("NexusAdminServerAPI.GetAdminLevel(Player) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Authorization:GetAdminLevel(Player) instead.")
-    return API.Authorization:GetAdminLevel(Player)
+    return (API :: NexusAdminApi).Authorization:GetAdminLevel(Player)
 end
 
-function API.InvokeCommand(Command,ArgumentString,ReferencePlayer)
-    warn("NexusAdminServerAPI.InvokeCommand(Command,ArgumentString,ReferencePlayer) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Executor:ExecuteCommandWithPrefix(Command,ReferencePlayer) instead.")
-    return API.Executor:ExecuteCommandWithPrefix(`{Command} {ArgumentString}`, ReferencePlayer)
+function API.InvokeCommand(Command, ArgumentString, ReferencePlayer)
+    warn("NexusAdminServerAPI.InvokeCommand(Command, ArgumentString, ReferencePlayer) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Executor:ExecuteCommandWithPrefix(Command,ReferencePlayer) instead.")
+    return (API :: NexusAdminApi).Executor:ExecuteCommandWithPrefix(`{Command} {ArgumentString}`, ReferencePlayer)
 end
 
-function API.DisplayHint(Player,Message,DisplayTime)
-    warn("NexusAdminServerAPI.DisplayHint(Player,Message,DisplayTime) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Messages:DisplayHint(Player,Message,DisplayTime) instead.")
-    return API.Messages:DisplayHint(Player,Message,DisplayTime)
+function API.DisplayHint(Player, Message, DisplayTime)
+    warn("NexusAdminServerAPI.DisplayHint(Player, Message, DisplayTime) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Messages:DisplayHint(Player,Message,DisplayTime) instead.")
+    return ((API :: NexusAdminApi).Messages :: Types.MessagesServer):DisplayHint(Player,Message,DisplayTime)
 end
 
-function API.DisplayMessage(Player,TopText,Message,DisplayTime)
-    warn("NexusAdminServerAPI.DisplayMessage(Player,TopText,Message,DisplayTime) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Messages:DisplayMessage(Player,TopText,Message,DisplayTime) instead.")
-    return API.Messages:DisplayMessage(Player,TopText,Message,DisplayTime)
+function API.DisplayMessage(Player, TopText, Message, DisplayTime)
+    warn("NexusAdminServerAPI.DisplayMessage(Player, TopText, Message, DisplayTime) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Messages:DisplayMessage(Player,TopText,Message,DisplayTime) instead.")
+    return ((API :: NexusAdminApi).Messages :: Types.MessagesServer):DisplayMessage(Player,TopText,Message,DisplayTime)
 end
 
-function API.AddScriptToPlayer(Player,Script)
-    warn("NexusAdminServerAPI.AddScriptToPlayer(Player,Script) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Replicator:GiveScriptToPlayer(Player,Script) instead.")
-    API.Replicator:GiveScriptToPlayer(Player, Script)
+function API.AddScriptToPlayer(Player, Script)
+    warn("NexusAdminServerAPI.AddScriptToPlayer(Player,Script) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Replicator:GiveScriptToPlayer(Player,Script) instead.");
+    (API :: NexusAdminApi).Replicator:GiveScriptToPlayer(Player, Script)
 end
 
 function API.BindScriptToSpawn(Script)
-    warn("NexusAdminServerAPI.BindScriptToSpawn(Script) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Replicator:GiveStarterScript(Script) instead.")
-    API.Replicator:GiveStarterScript(Script)
+    warn("NexusAdminServerAPI.BindScriptToSpawn(Script) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Replicator:GiveStarterScript(Script) instead.");
+    (API :: NexusAdminApi).Replicator:GiveStarterScript(Script)
 end
 
-function API.FilterStringAsync(String,PlayerFrom,PlayerTo)
-    warn("NexusAdminServerAPI.FilterStringAsync(String,PlayerFrom,PlayerTo) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Filter:FilterString(String,PlayerFrom,PlayerTo) instead.")
-    return API.Filter:FilterString(String,PlayerFrom,PlayerTo)
+function API.FilterStringAsync(String, PlayerFrom, PlayerTo)
+    warn("NexusAdminServerAPI.FilterStringAsync(String, PlayerFrom, PlayerTo) is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Filter:FilterString(String,PlayerFrom,PlayerTo) instead.")
+    return (API :: NexusAdminApi).Filter:FilterString(String, PlayerFrom, PlayerTo)
 end
 
 function API.GetTimeString()
     warn("NexusAdminServerAPI.GetTimeString() is deprecated as of V.2.0.0. Please use NexusAdminServerAPI.Time:GetTimeString() instead.")
-    return API.Time:GetTimeString()
+    return (API :: NexusAdminApi).Time:GetTimeString()
 end
 
 --Set the metatable for throwing errors for when the system is not loaded.

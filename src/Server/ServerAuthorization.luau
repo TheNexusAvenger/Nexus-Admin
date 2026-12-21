@@ -29,7 +29,7 @@ export type ServerAuthorization = {
 Creates a server authorization instance.
 --]]
 function ServerAuthorization.new(Configuration: Configuration.Configuration, NexusAdminRemotes: Folder): ServerAuthorization
-    local self = setmetatable(Authorization.new(Configuration), ServerAuthorization) :: ServerAuthorization
+    local self = (setmetatable(Authorization.new(Configuration), ServerAuthorization) :: any) :: ServerAuthorization
     self.GroupService = GroupService
     self.GameId = game.GameId
     self.CreatorId = game.CreatorId
@@ -146,7 +146,7 @@ function ServerAuthorization.EvaluateGroupAdminLevelAsync(self: ServerAuthorizat
     --Make the number unreasonably low just so the first math.max doesn't get fed a nil value.
     local AdminLevel = -math.huge
     xpcall(function()
-        for _, UserGroupInfo in self.GroupService:GetGroupsAsync(UserId) do
+        for _, UserGroupInfo in self.GroupService:GetGroupsAsync(User.fromId(UserId)) do
             local GroupInfo = self.Configuration.GroupAdminLevels[UserGroupInfo.Id]
             if GroupInfo then
                 for Rank, NewAdminLevel in GroupInfo do

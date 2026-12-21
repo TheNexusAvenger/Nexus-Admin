@@ -15,7 +15,7 @@ export type ServerFilter = typeof(setmetatable({}, ServerFilter)) & Filter.Filte
 Creates a filter instance.
 --]]
 function ServerFilter.new(): ServerFilter
-    return setmetatable(Filter.new(), ServerFilter) :: ServerFilter
+    return (setmetatable(Filter.new(), ServerFilter) :: any) :: ServerFilter
 end
 
 --[[
@@ -43,7 +43,8 @@ function ServerFilter.FilterString(self: ServerFilter, String: string, PlayerFro
         return Return
     else
         warn(`Filter string failed for "{String}" because {Return}`)
-        return string.gsub(String, "[^%s]", "#")
+        local Result, _ = string.gsub(String, "[^%s]", "#")
+        return Result
     end
 end
 
@@ -67,7 +68,7 @@ function ServerFilter.FilterStringForPlayers(self: ServerFilter, String: string,
     --Add the filtered strings for the players.
     local Worked, Return = pcall(function()
         local FilterObject = self.TextService:FilterStringAsync(String,PlayerFrom.UserId, Enum.TextFilterContext.PrivateChat)
-        local CachedBroadcastMessage
+        local CachedBroadcastMessage: string? = nil
         for _, Player in PlayersTo do
             local Worked, Return = pcall(function()
                 if self.Chat:CanUsersChatAsync(PlayerFrom.UserId, Player.UserId) then

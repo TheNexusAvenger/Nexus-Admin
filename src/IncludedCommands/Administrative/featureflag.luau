@@ -73,13 +73,14 @@ return {
         local Api = Util:GetApi()
         
         --Log the feature flag change.
-        if Api.CommandData.FeatureFlagLogsDataStore then
+        local FeatureFlagLogsDataStore = Api.CommandData.FeatureFlagLogsDataStore :: any
+        if FeatureFlagLogsDataStore then
             local PreviousValues = {}
             for _, FeatureFlag in FeatureFlags do
                 PreviousValues[FeatureFlag] = Api.FeatureFlags:GetFeatureFlag(FeatureFlag)
             end
             task.spawn(function()
-                Api.CommandData.FeatureFlagLogsDataStore:Update("FeatureFlagChangesLog", function(OldLogs)
+                FeatureFlagLogsDataStore:Update("FeatureFlagChangesLog", function(OldLogs)
                     OldLogs = OldLogs or {}
                     for _, FeatureFlag in FeatureFlags do
                         table.insert(OldLogs, {

@@ -54,7 +54,7 @@ return function(API: Types.NexusAdminApiClient, Player: Player): ()
                 ChatCommand.Triggered:Connect(function(_, Message: string)
                     local RunMessage = API.Executor:ExecuteCommandWithPrefix(Message, Player, {ExecuteContext = "Chat"})
                     if RunMessage == "" then return end
-                    API.Messages:DisplayHint(RunMessage)
+                    (API.Messages :: Types.MessagesClient):DisplayHint(RunMessage)
                 end)
             end
         end

@@ -47,7 +47,7 @@ for _, ActivationKey in NexusAdminClient.Configuration.ActivationKeys do
 
         --Return if the player is not authorized to use the window.
         local AdminLevel = NexusAdminClient.Configuration:GetCommandAdminLevel("Administrative", "cmdbar")
-        if not NexusAdminClient.Authorization:IsPlayerAuthorized(Players.LocalPlayer, AdminLevel) then
+        if not NexusAdminClient.Authorization:IsPlayerAuthorized(Players.LocalPlayer :: Player, AdminLevel) then
             return Enum.ContextActionResult.Pass
         end
 

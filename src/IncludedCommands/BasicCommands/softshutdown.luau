@@ -116,14 +116,15 @@ return {
     Description = "Restarts the server by teleporting everyone out and back in to a new server. Invoking in-game works best if there is only 1 active server.",
     ClientLoad = function(Api: Types.NexusAdminApi)
         --Teleport the player back if they are in a temporary server.
+        local Player = Players.LocalPlayer :: Player
         local TeleportData = TeleportService:GetLocalPlayerTeleportData()
         if TeleportData and TeleportData.IsNexusAdminTemporaryServer then
             local TeleportGui = TeleportService:GetArrivingTeleportGui() or CreateSoftShutdownGui(TeleportData.ShutdownSource)
-            TeleportGui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+            TeleportGui.Parent = Player:WaitForChild("PlayerGui")
             StarterGui:SetCore("TopbarEnabled",false)
-            StarterGui:SetCoreGuiEnabled("All",false)
+            StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.All, false)
             task.wait(5)
-            TeleportService:Teleport(TeleportData.PlaceId, Players.LocalPlayer, nil, TeleportGui)
+            TeleportService:Teleport(TeleportData.PlaceId, Player, nil, TeleportGui)
         end
 
         --Connect the remote event.
@@ -131,7 +132,7 @@ return {
             --Create the Gui and have it semi-transparent for 1 second.
             local TeleportGui,Background = CreateSoftShutdownGui(ShutdownSource)
             Background.BackgroundTransparency = 0.5
-            TeleportGui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+            TeleportGui.Parent = Player:WaitForChild("PlayerGui")
             task.wait(1)
             
             --Tween the transparency to 0.
